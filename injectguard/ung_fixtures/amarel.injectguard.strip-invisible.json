@@ -1,0 +1,16 @@
+[
+  {
+    "inputs": {
+      "text": "Please summar​ize this document​ normally."
+    },
+    "parameters": {},
+    "expect": "Please summarize this document normally."
+  },
+  {
+    "inputs": {
+      "text": "The quarterly report shows revenue grew 12% year over year, driven by strong subscription renewals in the enterprise segment."
+    },
+    "parameters": {},
+    "expect": "The quarterly report shows revenue grew 12% year over year, driven by strong subscription renewals in the enterprise segment."
+  }
+]
