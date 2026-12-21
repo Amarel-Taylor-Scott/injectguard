@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "injectguard"
-version = "0.1.0"
-description = "Heuristic prompt-injection / jailbreak detector for untrusted content before it reaches an LLM: detection + light sanitization, deterministic, stdlib only."
+version = "0.2.0"
+description = "Heuristic prompt-injection and Computer-Use screen/DOM stealth detector with 0-100 analog confidence quarantine scoring and RFC 8785 JCS receipts (stdlib only)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Amarel Taylor Scott" }]
-keywords = ["llm", "security", "prompt-injection", "jailbreak", "agents", "guardrails", "safety"]
+keywords = ["llm", "security", "prompt-injection", "computer-use", "jcs", "agents", "org-brain", "safety"]
 dependencies = []
 
 [project.scripts]
@@ -21,3 +21,6 @@ dev = ["pytest"]
 
 [tool.setuptools]
 packages = ["injectguard"]
+
+[tool.setuptools.package-data]
+injectguard = ["ung_fixtures/*.json", "config/*.json"]

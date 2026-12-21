@@ -1,0 +1,16 @@
+{
+  "grid_id": "screen-quarantine-analog-grid",
+  "generation": 1,
+  "schema_version": "1.0",
+  "parameters": {
+    "schema_id": "universal.screen_quarantine_receipt.v1",
+    "default_usable_confidence_0_100": 70.0,
+    "full_scale_0_100": 100.0,
+    "round_digits": 2,
+    "weight_precision_digits": 4,
+    "dom_stealth_weight": 0.65,
+    "computer_use_action_hijack_weight": 0.75,
+    "max_snippet_chars": 120,
+    "snippet_ellipsis_len": 3
+  }
+}

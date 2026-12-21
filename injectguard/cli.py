@@ -1,13 +1,14 @@
-"""``injectguard`` CLI: flag prompt-injection in untrusted text from the shell.
+"""``injectguard`` CLI: flag prompt-injection and score screen/DOM quarantine receipts.
 
-    injectguard untrusted.txt                 # report findings + risk score
-    cat page.html | injectguard               # read stdin
-    injectguard doc.txt --json                # machine-readable report
-    injectguard doc.txt --sanitize            # print neutralized text
-    injectguard doc.txt --threshold 0.3       # stricter gate
+    injectguard untrusted.txt                     # report findings + risk score
+    cat page.html | injectguard                   # read stdin
+    injectguard doc.txt --json                    # machine-readable report
+    injectguard doc.txt --sanitize                # print neutralized text
+    injectguard doc.txt --threshold 0.3           # stricter gate
+    injectguard dom.html --screen-quarantine      # 0..100 analog quarantine + JCS receipt
 
-Exit status is ``1`` when the content is suspicious (risk >= threshold) and
-``0`` otherwise, so it works as a gate:  ``injectguard doc.txt && feed-to-llm``.
+Exit status is ``1`` when the content is suspicious (or below the 0..100 usable
+floor in ``--screen-quarantine`` mode) and ``0`` otherwise.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import sys
 
 from .scan import scan, score
 from .sanitize import neutralize, strip_invisible
+from .screen_quarantine import evaluate_screen_quarantine
 
 
 def _snippet(s: str, width: int = 100) -> str:
@@ -28,8 +30,8 @@ def _snippet(s: str, width: int = 100) -> str:
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         prog="injectguard",
-        description="Heuristic prompt-injection / jailbreak detector for "
-                    "untrusted text (stdlib only, deterministic).",
+        description="Heuristic prompt-injection and Computer-Use screen/DOM "
+                    "quarantine detector for untrusted text (stdlib only).",
     )
     p.add_argument("files", nargs="*", help="input files (default: stdin)")
     p.add_argument("--json", action="store_true", dest="as_json",
@@ -38,6 +40,14 @@ def main(argv=None) -> int:
                    help="print neutralized text instead of a report")
     p.add_argument("--threshold", type=float, default=0.5,
                    help="risk threshold for the exit-code gate (default: 0.5)")
+    p.add_argument("--screen-quarantine", action="store_true",
+                   help="emit a 0..100 analog screen/DOM quarantine receipt "
+                        "sealed with RFC 8785 JCS SHA-256")
+    p.add_argument("--usable-floor", type=float, default=None,
+                   help="usable confidence floor on 0..100 scale for "
+                        "--screen-quarantine (default: 70.0 from grid)")
+    p.add_argument("--source-ref", default="screen://capture",
+                   help="provenance source identifier for --screen-quarantine")
     a = p.parse_args(argv)
 
     try:
@@ -48,6 +58,15 @@ def main(argv=None) -> int:
     except OSError as e:
         sys.stderr.write("injectguard: %s\n" % e)
         return 2
+
+    if a.screen_quarantine:
+        receipt = evaluate_screen_quarantine(
+            text,
+            source_ref=a.source_ref,
+            usable_floor_0_100=a.usable_floor,
+        )
+        print(json.dumps(receipt, ensure_ascii=False, indent=2))
+        return 0 if receipt["usable_at_floor"] else 1
 
     risk = score(text)
     suspicious = risk >= a.threshold

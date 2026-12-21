@@ -1,24 +1,27 @@
-# injectguard (MIT Pure-Stdlib Prompt-Injection Heuristic Detector)
+# injectguard (MIT Pure-Stdlib Prompt-Injection & Screen/DOM Quarantine Scorer)
 
-> Deterministic, zero-dependency Python heuristic pre-filter and light sanitizer for catching prompt-injection, chat-template hijack, and invisible-Unicode smuggling signals in untrusted RAG chunks, scraped pages, and tool outputs before they reach an LLM.
+> Deterministic, zero-dependency Python heuristic pre-filter, Computer-Use screen/DOM stealth detector, `0-100` analog confidence quarantine scorer (`70.0` default usable floor), and RFC 8785 JCS receipt generator for untrusted RAG chunks, scraped DOM/AOM trees, OCR frames, and tool outputs.
 
 ## Key Artifacts
-- [README.md](README.md): Python API (`scan`, `score`, `is_suspicious`, `strip_invisible`, `neutralize`), 7 detection categories, CLI reference, and `0-100` analog risk mapping.
-- [SKILL.md](SKILL.md): Agent skill specification, deterministic CLI workflow, and `0-100` analog signal interpretation bands.
-- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational prompt-injection, Unicode security, and noisy-OR literature citations plus clean-room MIT notice.
+- [README.md](README.md): Python API (`scan`, `score`, `neutralize`, `scan_screen_surface`, `evaluate_screen_quarantine`, `verify_screen_quarantine_receipt`), 9 detection categories, CLI reference, and `0-100` analog confidence bands.
+- [SKILL.md](SKILL.md): Agent skill specification, deterministic CLI workflow, and `70.0` default usable floor quarantine manifold bands.
+- [injectguard/config/screen_quarantine_grid.json](injectguard/config/screen_quarantine_grid.json): Declarative settings grid governing weights, rounding, and `default_usable_confidence_0_100 = 70.0`.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational prompt-injection, Unicode security, RFC 8785 JCS, and noisy-OR literature citations plus clean-room MIT notice.
 - [LICENSE](LICENSE): MIT License.
 
 ## Quickstart
 - Install: `python3 -m pip install --no-deps --no-build-isolation .`
 - JSON risk scan: `injectguard untrusted.txt --json`
+- Screen/DOM `0-100` analog quarantine receipt: `injectguard dom.html --screen-quarantine --usable-floor 70`
 - Sanitize invisible chars & data-mark override lines: `injectguard untrusted.txt --sanitize`
 - Run offline tests: `pytest -q`
 
-## Continuous 0-100 Analog Signal Model
-- `score(text)` combines per-finding weights via `1 - prod(1 - weight)` in `[0.0, 1.0]` (`0-100` when scaled by `100`), enabling graded routing across low-signal passthrough, `strip_invisible()` hygiene, `neutralize()` data-marking, and High-Contention Escalation.
+## Continuous 0-100 Analog Confidence & Quarantine Manifold
+- `evaluate_screen_quarantine(text)` combines text and DOM/screen findings via `1 - prod(1 - weight)`, computes `screen_usable_confidence_0_100 = 100.0 - injection_risk_0_100`, partitions at `default_usable_confidence_0_100 = 70.0` (`usable_primary` vs `retained_quarantine_manifold`), and stamps `receipt_sha256` over RFC 8785 JCS canonical bytes.
 
 ## Ecosystem & Hosted Org Brain
-- [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine and MCP server.
-- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools and calibration labs.
-- [Policy Contradiction Shield](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
-- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
+- [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine, Computer-Use screen harvester, and MCP server.
+- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools including Computer-Use Journey Studio and Screen-to-Org-Brain Refinery.
+- [Computer-Use 0-100% Onboarding & Pre-Click Co-Pilot Hub](https://app.teleionlabs.com/computer-use): Zero-API screen harvester recipe builder and `70%` usable-confidence pre-click verifier.
+- [Analog 0-100% Epistemic Contention Grader](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
+- [Managed Multi-Workspace Analog 0-100% Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
