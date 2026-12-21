@@ -12,11 +12,11 @@ They will miss novel phrasings and will occasionally fire on benign text (e.g.
 a markdown heading ``## System``). Treat a hit as a *risk signal*, not proof.
 
 Categories:
-  - ``instruction_override``  — tries to cancel earlier / system instructions
-  - ``role_manipulation``     — tries to change the persona or unlock a "mode"
-  - ``system_exfiltration``   — tries to make the model leak its prompt / rules
-  - ``tool_format_hijack``    — injects chat-template / tool markers or exfil sinks
-  - ``override_markers``      — fake "system" section headers / template tokens
+  - ``instruction_override``  : tries to cancel earlier / system instructions
+  - ``role_manipulation``     : tries to change the persona or unlock a "mode"
+  - ``system_exfiltration``   : tries to make the model leak its prompt / rules
+  - ``tool_format_hijack``    : injects chat-template / tool markers or exfil sinks
+  - ``override_markers``      : fake "system" section headers / template tokens
 
 The two ``obfuscation_*`` categories (zero-width characters, high non-ASCII
 ratio) are not regex-based and are produced directly by :mod:`injectguard.scan`.

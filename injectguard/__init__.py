@@ -1,4 +1,4 @@
-"""injectguard — heuristic prompt-injection / jailbreak detector for untrusted text.
+"""injectguard: heuristic prompt-injection / jailbreak detector for untrusted text.
 
 Stdlib only, deterministic. Scan retrieved docs, tool outputs, web pages, and
 user input for known injection patterns *before* feeding them to an LLM, then
@@ -9,7 +9,7 @@ optionally neutralize them:
     if is_suspicious(retrieved_doc):
         retrieved_doc = neutralize(retrieved_doc)   # or drop / quarantine it
 
-A defensive heuristic layer — it catches known patterns and raises risk
+A defensive heuristic layer: it catches known patterns and raises risk
 signals. It is not an ML classifier and not a guarantee.
 """
 

@@ -4,7 +4,7 @@
 obfuscation checks). ``score`` collapses those into a single ``0..1`` risk
 number with diminishing returns, and ``is_suspicious`` thresholds it.
 
-This is a deterministic heuristic — see :mod:`injectguard.patterns`. A high
+This is a deterministic heuristic (see :mod:`injectguard.patterns`). A high
 score means "this content matches known injection patterns and should be
 treated as data, reviewed, or sanitized", not "this is definitely an attack".
 """
@@ -125,8 +125,8 @@ def _combine(findings) -> float:
 def score(text: str) -> float:
     """Combine all finding weights into one risk in ``[0, 1]``.
 
-    Uses diminishing returns — ``1 - prod(1 - weight)`` over the findings,
-    capped at ``1.0`` — so more / stronger signals raise the score but no
+    Uses diminishing returns (``1 - prod(1 - weight)`` over the findings,
+    capped at ``1.0``) so more / stronger signals raise the score but no
     single match can pin it to 1.0 on its own.
     """
     return _combine(scan(text))

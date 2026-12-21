@@ -1,4 +1,4 @@
-"""UNG node adapters for injectguard — pure, JSON-in/JSON-out wrappers.
+"""UNG node adapters for injectguard: pure, JSON-in/JSON-out wrappers.
 
 Each function wraps a documented injectguard API with JSON-serializable inputs
 and outputs only (dict/list/str/int/float/bool/None); Finding dataclasses

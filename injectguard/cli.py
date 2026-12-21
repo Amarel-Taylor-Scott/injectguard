@@ -1,4 +1,4 @@
-"""``injectguard`` CLI — flag prompt-injection in untrusted text from the shell.
+"""``injectguard`` CLI: flag prompt-injection in untrusted text from the shell.
 
     injectguard untrusted.txt                 # report findings + risk score
     cat page.html | injectguard               # read stdin

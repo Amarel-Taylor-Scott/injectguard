@@ -10,7 +10,7 @@ than follow it.
 Neutralizing is a mitigation, not a filter: prefer to (a) keep untrusted
 content clearly delimited from your real instructions and (b) gate on
 :func:`injectguard.scan.is_suspicious`. ``neutralize`` is the belt to that
-belt-and-braces — it reduces, but does not remove, risk.
+belt-and-braces: it reduces, but does not remove, risk.
 """
 
 from __future__ import annotations

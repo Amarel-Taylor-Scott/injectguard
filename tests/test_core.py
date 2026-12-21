@@ -1,4 +1,4 @@
-"""Offline tests for injectguard — deterministic heuristics, no network."""
+"""Offline tests for injectguard: deterministic heuristics, no network."""
 
 import contextlib
 import io

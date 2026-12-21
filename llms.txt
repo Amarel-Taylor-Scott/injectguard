@@ -1,0 +1,24 @@
+# injectguard (MIT Pure-Stdlib Prompt-Injection Heuristic Detector)
+
+> Deterministic, zero-dependency Python heuristic pre-filter and light sanitizer for catching prompt-injection, chat-template hijack, and invisible-Unicode smuggling signals in untrusted RAG chunks, scraped pages, and tool outputs before they reach an LLM.
+
+## Key Artifacts
+- [README.md](README.md): Python API (`scan`, `score`, `is_suspicious`, `strip_invisible`, `neutralize`), 7 detection categories, CLI reference, and `0-100` analog risk mapping.
+- [SKILL.md](SKILL.md): Agent skill specification, deterministic CLI workflow, and `0-100` analog signal interpretation bands.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational prompt-injection, Unicode security, and noisy-OR literature citations plus clean-room MIT notice.
+- [LICENSE](LICENSE): MIT License.
+
+## Quickstart
+- Install: `python3 -m pip install --no-deps --no-build-isolation .`
+- JSON risk scan: `injectguard untrusted.txt --json`
+- Sanitize invisible chars & data-mark override lines: `injectguard untrusted.txt --sanitize`
+- Run offline tests: `pytest -q`
+
+## Continuous 0-100 Analog Signal Model
+- `score(text)` combines per-finding weights via `1 - prod(1 - weight)` in `[0.0, 1.0]` (`0-100` when scaled by `100`), enabling graded routing across low-signal passthrough, `strip_invisible()` hygiene, `neutralize()` data-marking, and High-Contention Escalation.
+
+## Ecosystem & Hosted Org Brain
+- [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine and MCP server.
+- [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools and calibration labs.
+- [Policy Contradiction Shield](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
+- [Managed Multi-Workspace Analog 0-100 Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
