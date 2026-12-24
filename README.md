@@ -98,7 +98,7 @@ injectguard/
 - **Open-Core Analog Org Brain Generator:** [Amarel-Taylor-Scott/org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)
 - **Zero-Upload Browser Playgrounds (incl. Screen-to-Org-Brain Refinery):** [amarel-taylor-scott.github.io/playgrounds](https://amarel-taylor-scott.github.io/playgrounds/)
 - **Computer-Use 0-100% Onboarding & Pre-Click Co-Pilot Hub:** [app.teleionlabs.com/computer-use](https://app.teleionlabs.com/computer-use)
-- **Free Zero-Login Analog 0-100% Contention Grader:** [teleionlabs.com/grader](https://teleionlabs.com/grader)
+- **Zero-Login Analog 0-100% Contention Grader:** [teleionlabs.com/grader](https://teleionlabs.com/grader)
 - **Managed Multi-Workspace Analog 0-100% Org Brain:** [teleionlabs.com/pricing](https://teleionlabs.com/pricing)
 
 ## License

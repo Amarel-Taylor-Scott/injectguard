@@ -23,5 +23,5 @@
 - [Open-Core Analog Org Brain Generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Self-hosted `0-100` analog epistemic memory engine, Computer-Use screen harvester, and MCP server.
 - [Live Browser Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Interactive zero-upload browser tools including Computer-Use Journey Studio and Screen-to-Org-Brain Refinery.
 - [Computer-Use 0-100% Onboarding & Pre-Click Co-Pilot Hub](https://app.teleionlabs.com/computer-use): Zero-API screen harvester recipe builder and `70%` usable-confidence pre-click verifier.
-- [Analog 0-100% Epistemic Contention Grader](https://teleionlabs.com/grader): Free zero-login contradiction and epistemic contention grader.
-- [Managed Multi-Workspace Analog 0-100% Org Brain](https://teleionlabs.com/pricing): Hosted multi-agent memory vaults and team plans.
+- [Analog 0-100% Epistemic Contention Grader](https://teleionlabs.com/grader): Zero-login contradiction and epistemic contention grader.
+- [Teleion Labs](https://teleionlabs.com/): Your Org Brain is a combined graph and vector database that supercharges your bots and agents. [One price.](https://teleionlabs.com/pricing) $49 a month. Customer support. 30-day refund, no questions asked. That's it.

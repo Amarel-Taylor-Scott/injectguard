@@ -1,0 +1,16 @@
+{"from": "github:Amarel-Taylor-Scott/injectguard", "to": "github:Amarel-Taylor-Scott/org-brain-generator", "kind": "related_to", "strength": 90, "how": "a link on the front page"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/README.md#api--continuous-0-100-analog-screen-quarantine-v020", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/README.md#cli", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/README.md#ecosystem-live-browser-playgrounds--hosted-org-brain", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/README.md#layout--reference-artifacts", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/README.md#why", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/SKILL.md", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/__init__.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/cli.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/config/screen_quarantine_grid.json", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/sanitize.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/scan.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/screen_quarantine.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/injectguard/ung_nodes.py", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/injectguard/tests", "to": "github:Amarel-Taylor-Scott/injectguard", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
